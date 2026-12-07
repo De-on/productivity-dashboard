@@ -1,0 +1,38 @@
+# Netlify build + routing for the personal dashboard.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Clean API paths → serverless functions
+[[redirects]]
+  from = "/api/data"
+  to = "/.netlify/functions/data"
+  status = 200
+
+[[redirects]]
+  from = "/api/assistant"
+  to = "/.netlify/functions/assistant"
+  status = 200
+
+[[redirects]]
+  from = "/api/calendar"
+  to = "/.netlify/functions/google-calendar"
+  status = 200
+
+[[redirects]]
+  from = "/api/finance-sheet"
+  to = "/.netlify/functions/finance-sheet"
+  status = 200
+
+# SPA fallback — every other path serves the app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# `netlify dev` runs Vite + functions together on one origin
+[dev]
+  command = "npm run dev"
+  targetPort = 5180
+  port = 8888

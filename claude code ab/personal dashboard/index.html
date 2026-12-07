@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f0d0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Spuds" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <title>Spuds Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fira+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Neutral palette tokens — swapped by [data-theme] on <html>. Accents stay
+         in JS (constants.js) so alpha concatenations keep working. */
+      :root, :root[data-theme="dark"] {
+        --c-bg:#0f0d0a; --c-surface:#16110b; --c-surfaceAlt:#1a1208;
+        --c-border:#2a1f12; --c-borderLit:#3a2c18;
+        --c-text:#ece3d6; --c-textDim:#8a7a64; --c-textFaint:#5c4f3d;
+        --c-scrollTrack:#0f0d0a; --c-scrollThumb:#2a1f12; --c-scrollThumbHover:#3a2c18;
+      }
+      :root[data-theme="light"] {
+        --c-bg:#f4f1ea; --c-surface:#ffffff; --c-surfaceAlt:#faf7f0;
+        --c-border:#e6ded0; --c-borderLit:#d6cab2;
+        --c-text:#2a2118; --c-textDim:#6f6253; --c-textFaint:#a1947f;
+        --c-scrollTrack:#ece7dc; --c-scrollThumb:#d6cab2; --c-scrollThumbHover:#c2b291;
+      }
+      /* ✈️ travel mode: same layout, neutrals shifted to a cool blue hue */
+      :root[data-travel="on"], :root[data-theme="dark"][data-travel="on"] {
+        --c-bg:#0a0e14; --c-surface:#0f1620; --c-surfaceAlt:#121c29;
+        --c-border:#1c2b3d; --c-borderLit:#2a3f57;
+        --c-text:#e2eaf3; --c-textDim:#7f93ab; --c-textFaint:#52657c;
+        --c-scrollTrack:#0a0e14; --c-scrollThumb:#1c2b3d; --c-scrollThumbHover:#2a3f57;
+      }
+      :root[data-theme="light"][data-travel="on"] {
+        --c-bg:#edf3f9; --c-surface:#ffffff; --c-surfaceAlt:#f5f9fd;
+        --c-border:#d5e1ee; --c-borderLit:#b9cce0;
+        --c-text:#1b2633; --c-textDim:#556579; --c-textFaint:#8b9bb0;
+        --c-scrollTrack:#e3ebf4; --c-scrollThumb:#b9cce0; --c-scrollThumbHover:#9bb4cf;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      html, body, #root { margin: 0; padding: 0; min-height: 100%; }
+      body {
+        background: var(--c-bg);
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.2s;
+      }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--c-scrollTrack); }
+      ::-webkit-scrollbar-thumb { background: var(--c-scrollThumb); border-radius: 6px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--c-scrollThumbHover); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
